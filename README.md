@@ -7,7 +7,7 @@
 
 Parse an SVG string into plain JSON: path data, per-path attributes and SVG-level attributes. Basic shapes are converted to paths, and an [IcoMoon](https://icomoon.io/) template is included.
 
-- Converts `<circle>`, `<rect>` (including `rx`/`ry`), `<line>`, `<polygon>` and `<polyline>` to path data
+- Converts `<circle>`, `<ellipse>`, `<rect>` (including `rx`/`ry`), `<line>`, `<polygon>` and `<polyline>` to path data
 - Collects each element's attributes as camelCased keys (`stroke-width` → `strokeWidth`)
 - Reads `width` / `height` from the `<svg>` element, or from `viewBox` when they are missing
 - Optional `icomoon` output: scaled to a 1024 grid, ready for IcoMoon-style icon sets
@@ -108,9 +108,16 @@ Returns an `Icon`, or an `IcomoonIcon` when `template: 'icomoon'` is set.
 The helpers used to convert basic shapes are exported as well:
 
 ```js
-import { circleToPath, rectToPath, lineToPath, polygonToPath } from 'svgps';
+import {
+  circleToPath,
+  ellipseToPath,
+  rectToPath,
+  lineToPath,
+  polygonToPath,
+} from 'svgps';
 
 circleToPath({ cx: 12, cy: 12, r: 10 });
+ellipseToPath({ cx: 12, cy: 5, rx: 9, ry: 3 });
 rectToPath({ x: 0, y: 0, width: 24, height: 12 });
 lineToPath({ x1: 0, y1: 0, x2: 24, y2: 24 });
 polygonToPath('12 15 17 21 7 21 12 15');
