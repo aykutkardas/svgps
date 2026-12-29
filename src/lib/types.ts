@@ -6,11 +6,12 @@ export type SvgPathAttrs = {
   strokeLinejoin?: string;
   strokeWidth?: number;
   fill?: string;
+  transform?: string;
   d?: string;
 };
 
 export type RawIcon = {
-  paths: { path: SvgPathAttrs }[];
+  paths: { path: SvgPathAttrs | null }[] | null;
   fills: string[];
   width: number;
   height: number;
